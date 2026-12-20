@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nish Therapy Reflexology ภาษาไทย</title>
+<meta name="claude:search" content="แบบฟอร์มบันทึกการนวดกดจุดสะท้อนภาษาไทย แต่ละครั้งได้รับหมายเลขเรียงตามลำดับ A Thai-language form for recording reflexology treatments with sequential numbers: pick a returning client or add a new one, record session and treatment details, then browse, search, edit, delete with confirmation, or export to Google Sheets, CSV or PDF. A clinic record book with an entry form and an all-treatments list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Figtree:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#22182a,#f1eaf4);--mute:light-dark(#6b5d73,#b5a6bd);
+--plum:light-dark(#3d1f4a,#2a1533);--lilac:light-dark(#f3ecf6,#231a29);--line:light-dark(#e0d4e6,#3a2d42);
+--coral:light-dark(#d9533e,#f07a63);--field:light-dark(#fff,#1c1521);--ok:light-dark(#2f7a55,#6fcf9b);
+--sans:Figtree,"Noto Sans Thai",system-ui,sans-serif;--head:Outfit,"Noto Sans Thai",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+header{background:var(--plum);color:#f6eefa;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+header .inner{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header svg{width:74px;height:auto;flex:none}
+h1{font:700 clamp(30px,4.4vw,46px)/1.1 var(--head);margin:0}
+header p{margin:6px 0 0;color:#d9c8e2}
+.next{margin-left:auto;background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:10px 16px;text-align:right}
+.next b{display:block;font:700 28px/1.1 Outfit,sans-serif;color:#ffb3a5}
+.next span{font-size:13px;color:#d9c8e2}
+main{padding-block:28px 56px}
+main .inner{max-width:900px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.navbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px var(--sans);text-decoration:none;background:var(--plum);color:#fff;border:1px solid var(--plum)}
+.navbtn.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.navbtn:focus-visible{outline:3px solid color-mix(in srgb,var(--coral) 55%,transparent);outline-offset:1px}
+h2{font:600 21px/1.3 var(--head);margin:0 0 4px}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,26px);background:var(--bg)}
+form .mode{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font:600 14px var(--head);background:var(--lilac);border-radius:999px;padding:4px 12px;color:var(--ink)}
+.tag.edit{background:var(--coral);color:#fff}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 4px}
+legend{font:600 15px var(--head);color:var(--coral);padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 14px}
+.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--coral) 55%,transparent);outline-offset:1px;border-color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;color:var(--ink);cursor:pointer}
+.other{display:flex;gap:8px;align-items:center;flex:1 1 280px}.other label{flex:none}.chips .other input#areaOtherText{width:auto;flex:1;min-height:40px;height:auto;accent-color:auto}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--coral)}
+.hint{font-size:13px;font-weight:500;color:var(--mute);min-height:1.2em}.hint.known{color:var(--ok)}
+.req::after{content:" *";color:var(--coral)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:600 15px var(--sans);min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--plum);border-color:var(--plum);color:#fff}
+:root:not([data-theme=light]) button.primary{background:#7a3f92;border-color:#7a3f92}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) button.primary{background:var(--plum);border-color:var(--plum)}}
+:root[data-theme=light] button.primary{background:#3d1f4a;border-color:#3d1f4a}
+button.danger{background:var(--coral);border-color:var(--coral);color:#fff}
+button.ghost-danger{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:12px;font-weight:500;min-height:1.5em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--coral)}
+.side .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.export{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}.export span{font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
+#exMsg{margin:0 0 10px;font-size:14px}#exMsg a{color:inherit}
+.side .count{color:var(--mute);font-size:14px}
+#q{margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+li.sel{border-color:var(--coral);background:var(--lilac)}
+li .no{font:700 16px Outfit,sans-serif;color:var(--coral);background:var(--lilac);border-radius:8px;padding:4px 8px}
+li.sel .no{background:var(--bg)}
+li .who{font-weight:600;overflow-wrap:anywhere}
+li .meta{grid-column:2;font-size:14px;color:var(--mute)}
+li .btns{grid-row:1/3;grid-column:3;display:flex;gap:6px}
+li button{min-height:40px;padding:0 12px;font-size:14px}
+@media(max-width:440px){li{grid-template-columns:auto minmax(0,1fr)}li .btns{grid-row:auto;grid-column:1/-1}li .meta{grid-column:1/-1}}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font:600 17px var(--head);margin-bottom:4px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.overlay{position:fixed;inset:0;background:#120a16b3;display:grid;place-items:center;padding:16px;z-index:10}
+.box{background:var(--bg);color:var(--ink);border-radius:16px;max-width:440px;width:100%;padding:24px;border-top:6px solid var(--coral)}
+.box h3{font:700 22px/1.3 var(--head);margin:0 0 8px}
+.box p{margin:0 0 6px}
+.box .actions{justify-content:flex-end}
+#pdfSheet{position:fixed;left:-20000px;top:0;width:1600px;background:#fff;color:#22182a;font:13px/1.45 "Noto Sans Thai",Figtree,sans-serif;padding:24px}
+#pdfSheet h4{font:700 22px/1.3 "Noto Sans Thai",sans-serif;margin:0 0 4px}
+#pdfSheet p{margin:0 0 12px;color:#6b5d73}
+#pdfSheet table{border-collapse:collapse;width:100%;table-layout:auto}
+#pdfSheet th{background:#3d1f4a;color:#fff;text-align:left;padding:6px;font-weight:600;vertical-align:top}
+#pdfSheet td{border-bottom:1px solid #e0d4e6;padding:6px;vertical-align:top;white-space:pre-wrap}
+#pdfSheet tr:nth-child(even) td{background:#f3ecf6}
+</style>
+</head>
+<body>
+
+<header class="band" lang="th">
+ <div class="inner">
+  <svg viewBox="0 0 80 120" aria-hidden="true">
+   <path d="M40 4c17 0 30 15 30 38 0 18-6 26-7 40-1 16 4 22 2 30-2 7-12 7-25 7S16 119 14 112c-2-8 3-14 2-30-1-14-6-22-6-40C10 19 23 4 40 4z" fill="#f3e6f7"/>
+   <path d="M14 112c-2-8 3-14 2-30-1-14-6-22-6-40 0-12 4-22 10-29-3 9-4 18-3 29 2 22 7 30 6 48-1 12-2 17-1 22z" fill="#d8c3e1"/>
+   <circle cx="40" cy="16" r="6" fill="#e2604b"/><circle cx="24" cy="24" r="4" fill="#b28bc2"/><circle cx="56" cy="24" r="4" fill="#b28bc2"/>
+   <ellipse cx="40" cy="46" rx="16" ry="8" fill="#c9a6d6"/><ellipse cx="34" cy="70" rx="9" ry="7" fill="#e2604b" opacity=".75"/>
+   <ellipse cx="48" cy="74" rx="7" ry="6" fill="#b28bc2"/><ellipse cx="40" cy="104" rx="13" ry="7" fill="#c9a6d6"/>
+  </svg>
+  <div>
+   <h1>Nish Therapy Reflexology</h1>
+   <p>บันทึกการนวดกดจุดสะท้อน แต่ละครั้งได้รับหมายเลขเรียงตามลำดับ</p>
+  </div>
+  <div class="next" aria-live="polite"><span>หมายเลขถัดไป</span><b id="nextNo">…</b></div>
+ </div>
+</header>
+
+<main class="band" lang="th">
+ <div class="inner">
+  <div class="nav" id="navHome"><span class="count" id="navCount"></span><a class="navbtn" href="#treatments">การรักษาทั้งหมด</a></div>
+  <div class="nav" id="navList" hidden><a class="navbtn alt" href="#new">← กลับไปที่แบบฟอร์ม</a><a class="navbtn" href="#new" id="newBtn">+ บันทึกใหม่</a></div>
+  <form id="f" class="card" novalidate>
+   <div class="mode">
+    <h2 id="formTitle">บันทึกการรักษาใหม่</h2>
+    <span class="tag" id="modeTag">ได้หมายเลขเมื่อบันทึก</span>
+   </div>
+
+   <fieldset><legend>ลูกค้า</legend>
+    <div class="grid">
+     <label class="wide"><span class="req">ลูกค้า</span><input id="client" list="clients" autocomplete="off" required placeholder="เลือกลูกค้าเดิม หรือพิมพ์ชื่อลูกค้าใหม่"><datalist id="clients"></datalist><span class="hint" id="clientHint"></span></label>
+     <label>อายุ<select id="age"><option value="">—</option></select></label>
+     <label>เพศ<select id="gender"><option value="">—</option><option>หญิง</option><option>ชาย</option></select></label>
+     <label>สถานที่<select id="location"><option value="">—</option><option>Tottenham</option><option>Dulwich</option></select></label>
+     <label class="wide">ข้อมูลทางการแพทย์และข้อห้าม<textarea id="medical" placeholder="โรคประจำตัว ยาที่ใช้ การตั้งครรภ์ การผ่าตัดล่าสุด อาการแพ้…"></textarea></label>
+    </div>
+   </fieldset>
+
+   <fieldset><legend>รายละเอียดการเข้ารับบริการ</legend>
+    <div class="grid">
+     <label><span class="req">วันที่</span><input id="date" type="date" required></label>
+     <label>ระยะเวลา (นาที)<input id="duration" type="number" min="0" step="5" inputmode="numeric"></label>
+     <label>ประเภทการรักษา<select id="type">
+      <option>กดจุดสะท้อนเท้าเต็มรูปแบบ</option><option>กดจุดสะท้อนมือ</option><option>กดจุดสะท้อนใบหน้า</option>
+      <option>กดจุดสะท้อนสำหรับหญิงตั้งครรภ์</option><option>เท้าและมือ</option><option>อื่นๆ</option></select></label>
+     <label>ครั้งที่ของลูกค้า<input id="sessionNo" type="number" min="1" inputmode="numeric"></label>
+     <label>ใช้เป็นกรณีศึกษา<select id="caseStudy"><option>ไม่ใช้</option><option>ใช้</option></select></label>
+     <label class="wide">เหตุผลที่มา / อาการที่พบ<textarea id="reason"></textarea></label>
+    </div>
+   </fieldset>
+
+   <fieldset><legend>การรักษา</legend>
+    <div class="grid">
+     <div class="wide"><label style="margin-bottom:6px">บริเวณที่ทำ</label>
+      <div class="chips" id="areas"></div></div>
+     <label class="wide">สิ่งที่สังเกตพบ (จุดที่เจ็บ การคั่ง ลักษณะผิว)<textarea id="observations"></textarea></label>
+     <label>ปฏิกิริยาของลูกค้าระหว่างรักษา<select id="reaction">
+      <option value="">—</option><option>ผ่อนคลาย</option><option>หลับไป</option><option>เจ็บเล็กน้อย</option><option>ปลดปล่อยอารมณ์</option><option>ไม่สบายตัว</option></select></label>
+     <label>สิ่งที่ใช้ทา<select id="medium">
+      <option value="">—</option><option>บาล์ม</option><option>ครีม</option><option>น้ำมัน</option><option>แป้ง</option><option>ไม่ใช้</option></select></label>
+     <label class="wide">คำแนะนำหลังการรักษา<textarea id="aftercare"></textarea></label>
+     <label class="wide">ความคิดเห็นของลูกค้า / ผลจากครั้งก่อน<textarea id="feedback"></textarea></label>
+    </div>
+   </fieldset>
+
+   <div class="actions">
+    <button type="submit" class="primary" id="saveBtn">เพิ่มการรักษา</button>
+    <button type="button" id="clearBtn">ล้างแบบฟอร์ม</button>
+    <button type="button" class="ghost-danger" id="delBtn" hidden>ลบการรักษานี้</button>
+   </div>
+   <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <section class="card side" id="listView" aria-labelledby="lt" hidden>
+   <div class="top"><h2 id="lt">การรักษาทั้งหมด</h2><span class="count" id="count"></span></div>
+   <div class="export"><span>ส่งออกทั้งหมด</span><button type="button" id="exSheets">Google Sheets</button><button type="button" id="exCsv">CSV</button><button type="button" id="exPdf">PDF</button></div>
+   <div class="msg" id="exMsg" role="status"></div>
+   <input id="q" type="search" placeholder="ค้นหาด้วยชื่อ หมายเลข หรือประเภท" aria-label="ค้นหาการรักษา">
+   <div id="list"><div class="empty"><b>กำลังโหลดข้อมูล…</b></div></div>
+   <p class="note">หมายเลขจะไม่ถูกนำกลับมาใช้ซ้ำ การลบจึงทำให้ลำดับหมายเลขเว้นว่าง</p>
+  </section>
+ </div>
+</main>
+
+<div class="overlay" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="ct" lang="th">
+ <div class="box">
+  <h3 id="ct">ลบการรักษานี้หรือไม่?</h3>
+  <p id="cText"></p>
+  <p style="color:var(--mute);font-size:14px">ข้อมูลจะถูกลบถาวรและไม่สามารถกู้คืนได้</p>
+  <div class="actions">
+   <button type="button" id="cNo">ยกเลิก</button>
+   <button type="button" class="danger" id="cYes">ใช่ ลบเลย</button>
+  </div>
+ </div>
+</div>
+
+<div id="pdfSheet" aria-hidden="true"></div>
+
+<script>
+{
+const AREAS=["ศีรษะและไซนัส","คอและไหล่","กระดูกสันหลัง","ระบบย่อยอาหาร","ระบบทางเดินหายใจ","ระบบต่อมไร้ท่อ","ระบบสืบพันธุ์","ระบบทางเดินปัสสาวะ","ระบบน้ำเหลือง","จุดโซลาร์เพล็กซัส"];
+const FIELDS=["client","age","gender","location","medical","date","duration","type","caseStudy","sessionNo","reason","areaOtherText","observations","reaction","medium","aftercare","feedback"];
+const CS_YES="ใช้",CS_NO="ไม่ใช้";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtNo=n=>"RT-"+String(n).padStart(4,"0");
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const fmtDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})};
+const tab=Math.random().toString(36).slice(2);
+const IN_CLAUDE=!!window.claude?.use;
+function localDb(){
+ const KEY="nish-reflexology-th";
+ let data={};try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const subs=[];
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+ const sDoc=p=>({id:p.split("/").pop(),exists:p in data,data:()=>data[p],metadata:{fromCache:false}});
+ const sCol=c=>({docs:Object.keys(data).filter(k=>k.startsWith(c+"/")).map(sDoc),metadata:{fromCache:false}});
+ const snap=k=>k.includes("/")?sDoc(k):sCol(k);
+ const notify=()=>subs.forEach(([k,fn])=>fn(snap(k)));
+ const on=(k,fn)=>{subs.push([k,fn]);setTimeout(()=>fn(snap(k)));return()=>{}};
+ return{local:true,doc:p=>({acquire:async()=>({acquired:true}),get:async()=>sDoc(p),set:async v=>{data[p]=v;persist();notify()},delete:async()=>{delete data[p];persist();notify()},onSnapshot:fn=>on(p,fn)}),collection:c=>({onSnapshot:fn=>on(c,fn)})};
+}
+
+$("age").insertAdjacentHTML("beforeend",Array.from({length:86},(_,i)=>`<option>${i+15}</option>`).join(""));
+$("areas").innerHTML=AREAS.map((a,i)=>`<label><input type="checkbox" id="area${i}" value="${esc(a)}">${esc(a)}</label>`).join("")+`<span class="other"><label><input type="checkbox" id="areaOther">อื่นๆ</label><input id="areaOtherText" autocomplete="off" placeholder="ระบุบริเวณอื่น" aria-label="บริเวณอื่นที่ทำ"></span>`;
+$("areaOtherText").addEventListener("input",e=>{if(e.target.value.trim())$("areaOther").checked=true});
+
+let db=null,records=[],editing=null,lastNo=0,pendingDelete=null,busy=false;
+
+function msg(t,kind){const m=$("msg");m.textContent=t||"";m.className="msg"+(kind?" "+kind:"")}
+function setNext(){$("nextNo").textContent=db?fmtNo(Math.max(lastNo,...records.map(r=>r.no||0))+1):"—"}
+
+function resetForm(){
+ $("f").reset();editing=null;
+ $("date").value=today();$("duration").value=60;
+ $("formTitle").textContent="บันทึกการรักษาใหม่";
+ $("modeTag").textContent="ได้หมายเลขเมื่อบันทึก";$("modeTag").className="tag";
+ $("saveBtn").textContent="เพิ่มการรักษา";$("delBtn").hidden=true;
+ $("clientHint").textContent="";$("clientHint").className="hint";
+ render();
+}
+function readForm(){
+ const o={};FIELDS.forEach(k=>o[k]=$(k).value.trim());
+ o.areas=AREAS.filter((a,i)=>$("area"+i).checked);
+ o.areaOther=$("areaOther").checked;
+ return o;
+}
+function fillForm(r){
+ FIELDS.forEach(k=>$(k).value=r[k]??"");
+ AREAS.forEach((a,i)=>$("area"+i).checked=(r.areas||[]).includes(a));
+ $("areaOther").checked=!!r.areaOther;
+ if(!$("caseStudy").value)$("caseStudy").value=CS_NO;
+}
+
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const rows=records.filter(r=>!q||[fmtNo(r.no),r.client,r.type].join(" ").toLowerCase().includes(q));
+ const names=[...new Map(records.filter(r=>r.client).map(r=>[r.client.toLowerCase(),r.client])).values()].sort((a,b)=>a.localeCompare(b,"th"));
+ $("clients").innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join("");
+ $("count").textContent=records.length?`${records.length} รายการ`:"";
+ $("navCount").textContent=records.length?`บันทึกแล้ว ${records.length} รายการ`:"";
+ if(!db){return}
+ if(!records.length){$("list").innerHTML='<div class="empty"><b>ยังไม่มีการรักษา</b>กรอกแบบฟอร์มแล้วกด เพิ่มการรักษา รายการแรกจะได้หมายเลข '+fmtNo(1)+'</div>';return}
+ if(!rows.length){$("list").innerHTML='<div class="empty"><b>ไม่พบรายการ</b>ลองค้นหาด้วยชื่อหรือหมายเลขอื่น</div>';return}
+ $("list").innerHTML="<ul>"+rows.map(r=>`<li class="${editing===r.id?"sel":""}">
+  <span class="no">${esc(fmtNo(r.no))}</span>
+  <span class="who">${esc(r.client||"ไม่ระบุชื่อ")}</span>
+  <span class="meta">${esc(fmtDate(r.date))}${r.location?" · "+esc(r.location):""} · ${esc(r.type||"")}${r.caseStudy===CS_YES?" · กรณีศึกษา":""}</span>
+  <span class="btns"><button type="button" data-open="${esc(r.id)}">เปิด</button><button type="button" class="ghost-danger" data-del="${esc(r.id)}" aria-label="ลบ ${esc(fmtNo(r.no))}">ลบ</button></span>
+ </li>`).join("")+"</ul>";
+}
+
+function openRec(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ editing=id;fillForm(r);
+ $("formTitle").textContent="การรักษา "+fmtNo(r.no);
+ $("modeTag").textContent="กำลังแก้ไข";$("modeTag").className="tag edit";
+ $("saveBtn").textContent="บันทึกการแก้ไข";$("delBtn").hidden=false;
+ msg("");render();pickClient();
+ location.hash="edit";scrollTo(0,0);
+}
+
+function askDelete(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ pendingDelete=id;
+ $("cText").textContent=`${fmtNo(r.no)} — ${r.client||"ไม่ระบุชื่อ"}${r.date?", "+fmtDate(r.date):""}`;
+ $("confirm").hidden=false;$("cNo").focus();
+}
+function closeConfirm(){$("confirm").hidden=true;pendingDelete=null}
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function claimNumber(){
+ const ref=db.doc("meta/counter");
+ for(let i=0;i<15;i++){
+  const l=await ref.acquire({holder:tab,ttlMs:8000});
+  if(!l.acquired){await sleep(300+Math.random()*400);continue}
+  const s=await ref.get();
+  const stored=(s.exists&&Number(s.data()?.last))||0;
+  const n=Math.max(stored,lastNo,...records.map(r=>r.no||0))+1;
+  await ref.set({last:n});
+  lastNo=n;return n;
+ }
+ throw new Error("busy");
+}
+
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;
+ if(!db){msg("ไม่สามารถบันทึกได้ในขณะนี้ — ที่จัดเก็บข้อมูลไม่พร้อมใช้งาน","err");return}
+ const data=readForm();
+ if(!data.client){msg("กรุณากรอกชื่อลูกค้า","err");$("client").focus();return}
+ if(!data.date){msg("กรุณากรอกวันที่รักษา","err");$("date").focus();return}
+ busy=true;$("saveBtn").disabled=true;msg("กำลังบันทึก…");
+ try{
+  if(editing){
+   const r=records.find(x=>x.id===editing);
+   await db.doc("treatments/"+editing).set({...data,no:r.no,created:r.created||new Date().toISOString(),updated:new Date().toISOString()});
+   msg(`อัปเดต ${fmtNo(r.no)} แล้ว`,"ok");
+  }else{
+   const n=await claimNumber();
+   const id="t"+String(n).padStart(6,"0");
+   await db.doc("treatments/"+id).set({...data,no:n,created:new Date().toISOString()});
+   resetForm();msg(`เพิ่มการรักษา ${fmtNo(n)} แล้ว`,"ok");
+  }
+ }catch(err){
+  msg(err?.message==="busy"?"มีผู้อื่นกำลังบันทึกอยู่ กรุณาลองอีกครั้ง":"บันทึกไม่สำเร็จ: "+(err?.message||"คุณอาจไม่มีสิทธิ์เพิ่มข้อมูล"),"err");
+ }finally{busy=false;$("saveBtn").disabled=false;setNext()}
+});
+
+function pickClient(){
+ const name=$("client").value.trim(),h=$("clientHint");
+ if(!name){h.textContent="";h.className="hint";return}
+ const past=records.filter(r=>(r.client||"").toLowerCase()===name.toLowerCase()&&r.id!==editing);
+ if(!past.length){h.textContent="ลูกค้าใหม่";h.className="hint";return}
+ const last=past.reduce((a,b)=>(b.no||0)>(a.no||0)?b:a);
+ h.textContent=`ลูกค้าเดิม · เคยรักษา ${past.length} ครั้ง ล่าสุด ${fmtNo(last.no)}${last.date?" วันที่ "+fmtDate(last.date):""}`;h.className="hint known";
+ if(editing)return;
+ $("client").value=last.client;
+ if(last.age)$("age").value=last.age;
+ if(last.gender)$("gender").value=last.gender;
+ if(!$("medical").value.trim()&&last.medical)$("medical").value=last.medical;
+ $("sessionNo").value=past.length+1;
+}
+$("client").addEventListener("change",pickClient);
+$("client").addEventListener("input",()=>{if(records.some(r=>(r.client||"")===$("client").value))pickClient();else if(!$("client").value)pickClient()});
+
+$("clearBtn").onclick=()=>{resetForm();msg("")};
+$("newBtn").onclick=()=>{resetForm();msg("")};
+function route(){
+ const list=location.hash==="#treatments";
+ $("f").hidden=list;$("navHome").hidden=list;
+ $("listView").hidden=!list;$("navList").hidden=!list;
+ if(list){render();scrollTo(0,0)}
+}
+addEventListener("hashchange",route);route();
+
+const COLS=[["หมายเลข",r=>fmtNo(r.no)],["วันที่",r=>r.date],["ลูกค้า",r=>r.client],["อายุ",r=>r.age],["เพศ",r=>r.gender],["สถานที่",r=>r.location],["ประเภทการรักษา",r=>r.type],["ระยะเวลา (นาที)",r=>r.duration],["ครั้งที่",r=>r.sessionNo],["ใช้เป็นกรณีศึกษา",r=>r.caseStudy||CS_NO],["เหตุผลที่มา",r=>r.reason],["ข้อมูลทางการแพทย์",r=>r.medical],["บริเวณที่ทำ",r=>[...(r.areas||[]),...(r.areaOther?["อื่นๆ"+(r.areaOtherText?": "+r.areaOtherText:"")]:[])].join("; ")],["สิ่งที่สังเกตพบ",r=>r.observations],["ปฏิกิริยาของลูกค้า",r=>r.reaction],["สิ่งที่ใช้ทา",r=>r.medium],["คำแนะนำหลังการรักษา",r=>r.aftercare],["ความคิดเห็นของลูกค้า",r=>r.feedback]];
+const rowsOut=()=>[...records].sort((a,b)=>(a.no||0)-(b.no||0)).map(r=>COLS.map(([,f])=>String(f(r)??"")));
+function toCsv(){
+ const cell=v=>{v=/^[=+\-@]/.test(v)?"'"+v:v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return [COLS.map(c=>c[0]),...rowsOut()].map(r=>r.map(cell).join(",")).join("\r\n");
+}
+const stamp=()=>today();
+function exMsg(t,kind,link){const m=$("exMsg");m.className="msg"+(kind?" "+kind:"");m.textContent=t;if(link){m.append(" ");const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener";a.textContent="เปิดชีต";m.append(a)}}
+function needRecords(){if(!records.length){exMsg("ยังไม่มีการรักษาให้ส่งออก","err");return false}return true}
+async function save(filename,data){
+ const dl=IN_CLAUDE?await window.claude.use("downloads").catch(()=>null):null;
+ if(!dl){
+  try{const url=URL.createObjectURL(new Blob([data],{type:filename.endsWith(".pdf")?"application/pdf":"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);exMsg(filename+" พร้อมแล้ว","ok")}
+  catch(e){exMsg("ดาวน์โหลดไม่สำเร็จ","err")}
+  return}
+ try{await dl.save({filename,data});exMsg(filename+" พร้อมแล้ว","ok")}
+ catch(e){exMsg(e?.code==="declined"?"ยกเลิกการดาวน์โหลด":"ดาวน์โหลดไม่สำเร็จ: "+(e?.message||"ไม่ทราบสาเหตุ"),"err")}
+}
+$("exCsv").onclick=()=>{if(needRecords())save(`nish-therapy-reflexology-th-${stamp()}.csv`,"\ufeff"+toCsv())};
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+$("exPdf").onclick=async()=>{
+ if(!needRecords())return;
+ exMsg("กำลังสร้าง PDF…");
+ const sheet=$("pdfSheet");
+ try{
+  await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  sheet.innerHTML=`<h4>Nish Therapy Reflexology — บันทึกการรักษา</h4><p>ส่งออกเมื่อ ${esc(fmtDate(today()))} · ${records.length} รายการ</p><table><thead><tr>${COLS.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${rowsOut().map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  await document.fonts?.ready;
+  const scale=2,canvas=await window.html2canvas(sheet,{scale,backgroundColor:"#ffffff",windowWidth:1700});
+  const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const pw=297,ph=210,m=8,iw=pw-2*m,pxPerMm=canvas.width/iw,pageH=Math.floor((ph-2*m)*pxPerMm);
+  const top=sheet.getBoundingClientRect().top;
+  const cuts=[...sheet.querySelectorAll("tr")].map(tr=>Math.round((tr.getBoundingClientRect().bottom-top)*scale));
+  let y=0,first=true;
+  while(y<canvas.height-2){
+   let end=Math.min(y+pageH,canvas.height);
+   if(end<canvas.height){const ok=cuts.filter(c=>c>y&&c<=end);if(ok.length)end=ok[ok.length-1]}
+   const c=document.createElement("canvas");c.width=canvas.width;c.height=end-y;
+   c.getContext("2d").drawImage(canvas,0,y,canvas.width,end-y,0,0,canvas.width,end-y);
+   if(!first)doc.addPage();first=false;
+   doc.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",m,m,iw,(end-y)/pxPerMm);
+   y=end;
+  }
+  await save(`nish-therapy-reflexology-th-${stamp()}.pdf`,doc.output("arraybuffer"));
+ }catch(e){exMsg("สร้าง PDF ไม่สำเร็จ: "+(e?.message||"โหลดเครื่องมือ PDF ไม่ได้"),"err")}
+ finally{sheet.innerHTML=""}
+};
+$("exSheets").onclick=async()=>{
+ if(!needRecords())return;
+ const mcp=await window.claude?.use?.("mcp").catch(()=>null);
+ if(!mcp){exMsg("ไม่สามารถใช้ Google Drive ได้ที่นี่ ให้ใช้ CSV แล้วเปิดใน Google Sheets (ไฟล์ → นำเข้า)","err");return}
+ exMsg("กำลังสร้าง Google Sheet…");
+ try{
+  const res=await mcp.callTool("Google Drive","create_file",{title:`Nish Therapy Reflexology การรักษา ${stamp()}`,textContent:toCsv(),contentMimeType:"text/csv"});
+  const p=res?.payload||{};const f=p.file||p;
+  const link=typeof f.webViewLink==="string"&&f.webViewLink.startsWith("https://")?f.webViewLink:(typeof f.id==="string"&&/^[\w-]+$/.test(f.id)?`https://docs.google.com/spreadsheets/d/${f.id}/edit`:"");
+  exMsg("สร้าง Google Sheet ใน Drive ของคุณแล้ว","ok",link);
+ }catch(e){exMsg(e?.code==="server_not_connected"?"กรุณาเชื่อมต่อ Google Drive ใน Claude ก่อน หรือใช้ CSV":"สร้างชีตไม่สำเร็จ: "+(e?.message||e?.code||"ไม่ทราบสาเหตุ"),"err")}
+};
+$("delBtn").onclick=()=>editing&&askDelete(editing);
+$("q").addEventListener("input",render);
+$("list").addEventListener("click",e=>{
+ const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+ if(o)openRec(o.dataset.open);if(d)askDelete(d.dataset.del);
+});
+$("cNo").onclick=closeConfirm;
+$("confirm").addEventListener("click",e=>{if(e.target.id==="confirm")closeConfirm()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("confirm").hidden)closeConfirm()});
+$("cYes").onclick=async()=>{
+ const id=pendingDelete;if(!id)return;
+ const r=records.find(x=>x.id===id);
+ $("cYes").disabled=true;
+ try{
+  await db.doc("treatments/"+id).delete();
+  if(editing===id)resetForm();
+  msg(`ลบ ${fmtNo(r?.no)} แล้ว`,"ok");
+ }catch(err){msg("ลบไม่สำเร็จ: "+(err?.message||"ไม่มีสิทธิ์"),"err")}
+ finally{$("cYes").disabled=false;closeConfirm()}
+};
+
+if(!IN_CLAUDE)$("exSheets").hidden=true;
+resetForm();
+
+(async()=>{
+ db=IN_CLAUDE?await window.claude.use("db").catch(()=>null):null;
+ if(!db&&!IN_CLAUDE){db=localDb();document.querySelector(".note").textContent+=" ข้อมูลถูกเก็บไว้ในเบราว์เซอร์นี้บนอุปกรณ์นี้เท่านั้น ควรส่งออกเป็น CSV เพื่อสำรองข้อมูลเป็นประจำ"}
+ if(!db){$("list").innerHTML='<div class="empty"><b>ไม่สามารถเข้าถึงข้อมูลได้</b>กรุณาเข้าสู่ระบบเพื่อดูและบันทึกการรักษา</div>';$("nextNo").textContent="—";return}
+ const timer=setTimeout(()=>{if(!records.length)$("list").innerHTML='<div class="empty"><b>กำลังเชื่อมต่อ…</b>ยังเข้าถึงข้อมูลไม่ได้</div>'},10000);
+ db.doc("meta/counter").onSnapshot(s=>{if(s.exists){lastNo=Math.max(lastNo,Number(s.data()?.last)||0);setNext()}},()=>{});
+ db.collection("treatments").onSnapshot(s=>{
+  if(!s.metadata.fromCache)clearTimeout(timer);
+  records=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.no||0)-(a.no||0));
+  if(editing&&!records.some(r=>r.id===editing))resetForm();
+  setNext();render();
+ },err=>{clearTimeout(timer);$("list").innerHTML='<div class="empty"><b>โหลดข้อมูลไม่สำเร็จ</b>'+esc(err?.message||"")+'</div>'});
+})();
+}
+</script>
+
+</body>
+</html>
